@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Extension Icons</title>
+</head>
+<body>
+  <h2>Icon Generator</h2>
+  <p>Open this file in a browser to generate the extension icons</p>
+  
+  <canvas id="canvas16" width="16" height="16" style="display:none;"></canvas>
+  <canvas id="canvas48" width="48" height="48" style="display:none;"></canvas>
+  <canvas id="canvas128" width="128" height="128" style="display:none;"></canvas>
+  
+  <div id="downloads"></div>
+  
+  <script>
+    function createIcon(size, canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#128C7E');
+      gradient.addColorStop(1, '#075E54');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+      
+      // Draw icon symbol (WhatsApp-like)
+      ctx.fillStyle = 'white';
+      ctx.font = `bold ${size * 0.6}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('💾', size / 2, size / 2);
+      
+      // Create download link
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.textContent = `Download ${filename}`;
+        a.style.display = 'block';
+        a.style.margin = '10px';
+        document.getElementById('downloads').appendChild(a);
+      });
+    }
+    
+    createIcon(16, 'canvas16', 'icon16.png');
+    createIcon(48, 'canvas48', 'icon48.png');
+    createIcon(128, 'canvas128', 'icon128.png');
+  </script>
+</body>
+</html>
